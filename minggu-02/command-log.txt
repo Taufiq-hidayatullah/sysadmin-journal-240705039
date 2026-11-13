@@ -1,0 +1,70 @@
+    1  whoami
+    2  hostnamectl
+    3  ip -br a
+    4  sudo apt update
+    5  sudo apt upgrade -y
+    6  lsblk
+    7  sudo vgs
+    8  sudo lvs
+    9  sudo poweroff
+   10  whoami id groups 
+   11  whoami
+   12  id
+   13  groups
+   14  cd ~/sysadmin-journal-240705039
+   15  mkdir -p minggu-02
+   16  head -3 /etc/passwd
+   17  tail -3 /etc/passwd
+   18  getent passwd labuser
+   19  getent group sudo
+   20  ls -l /etc/passwd /etc/shadow
+   21  sudo head -3 /etc/shadow
+   22  sudo groupadd music
+   23  sudo usermod -aG music $(whoami)
+   24  getent group music
+   25  id
+   26  sudo mkdir -p /usr/local/share/Music
+   27  sudo chown :music /usr/local/share/Music
+   28  sudo chmod 770 /usr/local/share/Music
+   29  sudo chmod g+s /usr/local/share/Music
+   30  ls -ld /usr/local/share/Music
+   31  touch /usr/local/share/Music/coba.mp3
+   32  exit
+   33  id
+   34  umask
+   35  touch /usr/local/share/Music/lagu_baru.mp3
+   36  ls -l /usr/local/share/Music/lagu_baru.mp3
+   37  sudo groupadd research
+   38  sudo useradd -m -s /bin/bash master
+   39  sudo useradd -m -s /bin/bash project4
+   40  sudo usermod -aG research master
+   41  sudo usermod -aG research project4
+   42  sudo mkdir -p /usr/local/share/Research
+   43  sudo chown :research /usr/local/share/Research
+   44  sudo chmod 2770 /usr/local/share/Research
+   45  ls -ld /usr/local/share/Research
+   46  sudo -u master bash -c 'umask 0002 && echo "Data awal riset" > /usr/local/share/Research/laporan_riset.txt'
+   47  sudo -u project4 bash -c 'echo "Tambahan dari project4" >> /usr/local/share/Research/laporan_riset.txt'
+   48  ls -l /usr/local/share/Research/laporan_riset.txt
+   49  sudo cat /usr/local/share/Research/laporan_riset.txt
+   50  cd /tmp
+   51  umask 0022 && touch f1 && mkdir d1
+   52  umask 0027 && touch f2 && mkdir d2
+   53  umask 0077 && touch f3 && mkdir d3
+   54  ls -ld f1 f2 f3 d1 d2 d3
+   55  umask 0002
+   56  rm -rf f1 f2 f3 d1 d2 d3
+   57  sudo groupadd finance
+   58  sudo useradd -m -s /bin/bash akuntan1
+   59  sudo useradd -m -s /bin/bash akuntan2
+   60  sudo usermod -aG finance akuntan1
+   61  sudo usermod -aG finance akuntan2
+   62  sudo mkdir -p /opt/SecureDocs
+   63  sudo chown :finance /opt/SecureDocs
+   64  sudo chmod 3770 /opt/SecureDocs
+   65  ls -ld /opt/SecureDocs
+   66  sudo -u akuntan1 bash -c 'umask 0002 && echo "Laporan Q1" > /opt/SecureDocs/q1.txt'
+   67  sudo -u akuntan2 bash -c 'echo "Revisi Q1" >> /opt/SecureDocs/q1.txt'
+   68  sudo -u akuntan2 rm /opt/SecureDocs/q1.txt
+   69  cd ~/sysadmin-journal-240705039
+   70  history | tail -n 80 > minggu-02/command-log.txt
