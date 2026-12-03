@@ -1,0 +1,120 @@
+   86  sudo lvs
+   87  sudo mkfs.ext4 /dev/vg_data/lv_storage
+   88  sudo mkdir -p /mnt/data
+   89  sudo mount /dev/vg_data/lv_storage /mnt/data
+   90  df -h /mnt/data
+   91  echo "uji LVM $(date)" | sudo tee /mnt/data/uji.txt
+   92  cat /mnt/data/uji.txt
+   93  lsblk
+   94  sudo pvdisplay /dev/sdb
+   95  sudo vgdisplay vg_data
+   96  sudo lvdisplay /dev/vg_data/lv_storage
+   97  findmnt /var
+   98  df -h /var
+   99  sudo du -h /var 2>/dev/null
+  100  sudo vgs
+  101  command -v rsync || sudo apt update && sudo apt install -y rsync
+  102  sudo lvcreate -L 5G -n var ubuntu-vg
+  103  sudo lvs
+  104  sudo mkfs.ext4 /dev/ubuntu-vg/var
+  105  sudo mkdir -p /new_var
+  106  sudo mount /dev/ubuntu-vg/var /new_var
+  107  sudo rsync -aHAX --numeric-ids /var/ /new_var/
+  108  sudo ls /new_var | head
+  109  sudo mv /var /old_var
+  110  sudo mkdir /var
+  111  sudo mount --bind /new_var /var
+  112  findmnt /var
+  113  sudo cp /etc/fstab /etc/fstab.bak
+  114  echo '/dev/mapper/ubuntu--vg-var /var ext4 defaults 1 2' | sudo tee -a /etc/fstab
+  115  tail -3 /etc/fstab
+  116  sudo findmnt --verify --verbose
+  117  sudo mount -a && echo "fstab OK, aman untuk reboot"
+  118  sudo reboot
+  119  findmnt /var
+  120  df -h /var
+  121  sudo journalctl -n 5 --no-pager
+  122  ls -d /old_var /new_var
+  123  sudo rm -rf /old_var /new_var
+  124  df -h /
+  125  df -h /mnt/data
+  126  echo '/dev/mapper/vg_data-lv_storage /mnt/data ext4 defaults 0 2' | sudo tee -a /etc/fstab
+  127  sudo findmnt --verify --verbose
+  128  sudo mount -a
+  129  df -h /mnt/data
+  130  cat /mnt/data/uji.txt
+  131  sudo vgs
+  132  sudo lvcreate -L 1G -n lv_project ubuntu-vg
+  133  sudo mkfs.ext4 /dev/ubuntu-vg/lv_project
+  134  sudo mkdir -p /mnt/project
+  135  sudo mount /dev/ubuntu-vg/lv_project /mnt/project
+  136  df -h /mnt/project
+  137  sudo lvextend -r -L 1.5G /dev/ubuntu-vg/lv_project
+  138  sudo lvs
+  139  df -h /mnt/project
+  140  cd ~/sysadmin-journal-240705039
+  141  mkdir -p minggu-03
+  142  { lsblk; echo; sudo pvs; echo; sudo vgs; echo; sudo lvs; echo; findmnt /var; echo; cat /etc/fstab; } > minggu-03/bukti-lvm.txt
+  143  history | tail -n 100 > minggu-03/command-log.txt
+  144  nano minggu-03/decision-log.md
+  145  git add .
+  146  git commit -m "Minggu 3: LVM, migrasi /var, decision log"
+  147  git push
+  148  exit
+  149  ip -br link && ip -br a && ip route
+  150  sudo ip addr add 192.168.56.20/24 dev enp0s8
+  151  sudo ip link set enp0s8 up
+  152  ip -br a
+  153  sudo reboot
+  154  exit
+  155  ip -br a
+  156  ls -l /etc/netplan/
+  157  sudo cat /etc/netplan/*.yaml
+  158  sudo nano /etc/netplan/60-hostonly.yaml
+  159  sudo chmod 600 /etc/netplan/60-hostonly.yaml
+  160  sudo cat /etc/netplan/60-hostonly.yaml
+  161  sudo netplan try
+  162  ip -br a
+  163  ip route
+  164  sudo reboot
+  165  ip -br a
+  166  cd /tmp
+  167  python3 -m http.server 8080 &
+  168  curl -s http://localhost:8080 | head -3
+  169  sudo poweroff
+  170  cd /tmp
+  171  python3 -m http.server 8080 &
+  172  curl -s http://localhost:8080 | head -3
+  173  command -v nft
+  174  sudo nft list ruleset
+  175  sudo nft add table inet filter
+  176  sudo nft 'add chain inet filter input { type filter hook input priority 0; policy accept; }'
+  177  sudo nft add rule inet filter input tcp dport 22 accept
+  178  sudo nft list ruleset
+  179  sudo nft add rule inet filter input tcp dport 8080 drop
+  180  sudo nft -a list chain inet filter input
+  181  sudo nft delete rule inet filter input handle 3
+  182  sudo nft -a list chain inet filter input
+  183  sudo nft add rule inet filter input icmp type echo-request drop
+  184  sudo nft -a list chain inet filter input
+  185  sudo nft delete rule inet filter input handle 4
+  186  sudo nft -a list chain inet filter input
+  187  sudo iptables -t filter -A INPUT -p tcp --dport 8080 -j DROP
+  188  sudo iptables -L INPUT -n --line-numbers
+  189  sudo nft list ruleset
+  190  sudo iptables -D INPUT -p tcp --dport 8080 -j DROP
+  191  sudo iptables -L INPUT -n --line-numbers
+  192  sudo nft flush ruleset
+  193  sudo iptables -F
+  194  pkill -f "http.server 8080"
+  195  sudo nft list ruleset
+  196  ip -br a
+  197  mkdir -p ~/sysadmin-journal-*/minggu-04
+  198  ls -d ~/sysadmin-journal-*
+  199  mkdir -p ~/sysadmin-journal-240705039/minggu-04
+  200  rmdir ~/sysadmin-journal-*
+  201  ls -ld ~/sysadmin-journal-240705039/minggu-04
+  202  cd ~/sysadmin-journal-240705039
+  203  {   echo "=== KONFIGURASI IP ===";   ip -br a;   echo;   echo "=== ROUTING ===";   ip route;   echo;   echo "=== KONFIGURASI NETPLAN ===";   sudo cat /etc/netplan/60-hostonly.yaml;   echo;   echo "=== PORT LISTENING ===";   sudo ss -tulpn; } > minggu-04/bukti-jaringan.txt
+  204  cat minggu-04/bukti-jaringan.txt
+  205  history | tail -n 120 > minggu-04/command-log.txt
