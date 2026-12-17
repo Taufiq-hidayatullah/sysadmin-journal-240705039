@@ -1,0 +1,33 @@
+SETELAH REBOOT
+Thu Dec 17 06:22:53 PM UTC 2026
+2026-12-17 18:16:51
+ -2 41a9f28445af4ae0b728d2cc1f93cb24 Thu 2026-12-17 17:23:18 UTC Thu 2026-12-17 17:43:21 UTC
+ -1 548cea19b68c46c5b4fef10951debf87 Thu 2026-12-17 17:51:32 UTC Thu 2026-12-17 18:16:39 UTC
+  0 a97fadc2867f4978a90559b4b3af0ff8 Thu 2026-12-17 18:15:26 UTC Thu 2026-12-17 18:22:53 UTC
+
+== STORAGE ==
+TARGET         SOURCE                           FSTYPE OPTIONS
+/srv/publikasi /dev/mapper/vg_data-lv_publikasi ext4   rw,relatime
+Filesystem                        Size  Used Avail Use% Mounted on
+/dev/mapper/vg_data-lv_publikasi  1.5G   48K  1.4G   1% /srv/publikasi
+
+== JARINGAN ==
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp0s3           UP             10.0.2.15/24 metric 100 fd17:625c:f037:2:a00:27ff:feff:98c7/64 fe80::a00:27ff:feff:98c7/64 
+enp0s8           UP             192.168.56.39/24 fe80::a00:27ff:fe07:6cc7/64 
+default via 10.0.2.2 dev enp0s3 proto dhcp src 10.0.2.15 metric 100 
+8.8.8.8 via 10.0.2.2 dev enp0s3 proto dhcp src 10.0.2.15 metric 100 
+10.0.2.0/24 dev enp0s3 proto kernel scope link src 10.0.2.15 metric 100 
+10.0.2.2 dev enp0s3 proto dhcp scope link src 10.0.2.15 metric 100 
+10.236.145.15 via 10.0.2.2 dev enp0s3 proto dhcp src 10.0.2.15 metric 100 
+172.16.9.0/24 via 192.168.56.1 dev enp0s8 proto static 
+192.168.5.128 via 10.0.2.2 dev enp0s3 proto dhcp src 10.0.2.15 metric 100 
+192.168.56.0/24 dev enp0s8 proto kernel scope link src 192.168.56.39 
+
+== PERMISSION ==
+drwxrws--- 2 root dosen      4096 Dec 17 16:09 /srv/publikasi/dosen-only
+drwx------ 2 root root      16384 Dec 17 15:33 /srv/publikasi/lost+found
+drwxrwsr-x 2 root dosen      4096 Dec 17 17:38 /srv/publikasi/publik
+drwxrws--T 2 root mahasiswa  4096 Dec 17 16:13 /srv/publikasi/tugas
+
+== FIREWALL ==
